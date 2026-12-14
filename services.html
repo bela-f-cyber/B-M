@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services – B&amp;M Digital Work</title>
+  <link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">B&amp;M Digital Work</a>
+      <!-- Középső logó: media/logo.svg -->
+      <a href="index.html" class="header-logo">
+        <img src="media/logo.svg" alt="B&amp;M Digital Work logo"
+          onerror="this.hidden = true">
+      </a>
+      <div class="header-right">
+        <!-- Legördülő menü (nyitás/zárás: menu.js) -->
+        <div class="menu">
+          <button class="menu-btn" type="button"
+            aria-expanded="false" aria-controls="site-menu">
+            <span class="burger"><i></i><i></i><i></i></span>
+            <span class="menu-label">menu</span>
+          </button>
+          <nav class="menu-panel" id="site-menu">
+            <div class="code-bar">
+              <span></span><span></span><span></span>
+              <em>~/menu</em>
+            </div>
+            <a href="index.html#home">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="portfolio.html">Portfolio</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-in">
+    <div class="hero page-hero">
+      <div class="container">
+        <p class="code-tag anim" style="--i:0">&lt;services /&gt;</p>
+        <h1 class="anim" style="--i:1">
+          What we can <span class="typed">do for you</span><span
+            class="cursor">_</span>
+        </h1>
+        <p class="anim" style="--i:2">
+          Pick a service to see more and send us a message.
+        </p>
+        <p class="term-line anim" style="--i:3">
+          <span class="term-prompt">$</span> ls ./services
+          <span class="term-out">web-design/ &nbsp; video-editing/</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="services-section">
+      <div class="container">
+        <div class="cards service-cards">
+          <a href="web-design.html" class="card service-card anim" style="--i:4">
+            <span class="card-file">web-design/</span>
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 14l-2 2 2 2M15 14l2 2-2 2"/>
+              </svg>
+            </div>
+            <h3>Website Making</h3>
+            <p>Modern, fast websites that look good on every device.</p>
+            <div class="card-more">
+              <div>
+                <ul>
+                  <li>Custom design made for you</li>
+                  <li>Works on phone, tablet and desktop</li>
+                  <li>Contact form, gallery, video</li>
+                  <li>Fast loading, easy to update</li>
+                </ul>
+              </div>
+            </div>
+            <span class="card-hint">Click to see more →</span>
+          </a>
+          <a href="video-editing.html" class="card service-card anim" style="--i:5">
+            <span class="card-file">video-editing/</span>
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="15" height="14" rx="2"/>
+                <path d="M17 10l5-3v10l-5-3z"/>
+              </svg>
+            </div>
+            <h3>Video Editing</h3>
+            <p>Clean cuts, music, titles and color for your videos.</p>
+            <div class="card-more">
+              <div>
+                <ul>
+                  <li>Cutting and storytelling</li>
+                  <li>Music, sound and subtitles</li>
+                  <li>Color correction and grading</li>
+                  <li>Formats for YouTube, Instagram, TikTok</li>
+                </ul>
+              </div>
+            </div>
+            <span class="card-hint">Click to see more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Munkafolyamat: lépések egy "pipeline" vonalon -->
+    <section class="process">
+      <div class="container">
+        <p class="section-label">// how it works</p>
+        <h2>From idea to done</h2>
+        <ol class="steps">
+          <li class="step anim" style="--i:6">
+            <span class="step-num">01</span>
+            <h3>Talk</h3>
+            <p>You tell us what you need.</p>
+          </li>
+          <li class="step anim" style="--i:7">
+            <span class="step-num">02</span>
+            <h3>Plan</h3>
+            <p>We send you a plan and a price.</p>
+          </li>
+          <li class="step anim" style="--i:8">
+            <span class="step-num">03</span>
+            <h3>Build</h3>
+            <p>We make it and show you progress.</p>
+          </li>
+          <li class="step anim" style="--i:9">
+            <span class="step-num">04</span>
+            <h3>Deliver</h3>
+            <p>You get the finished work.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> B&amp;M Digital Work. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="menu.js"></script>
+  <script src="cards.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

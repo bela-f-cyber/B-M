@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio – B&amp;M Digital Work</title>
+  <link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">B&amp;M Digital Work</a>
+      <!-- Középső logó: media/logo.svg -->
+      <a href="index.html" class="header-logo">
+        <img src="media/logo.svg" alt="B&amp;M Digital Work logo"
+          onerror="this.hidden = true">
+      </a>
+      <div class="header-right">
+        <!-- Legördülő menü (nyitás/zárás: menu.js) -->
+        <div class="menu">
+          <button class="menu-btn" type="button"
+            aria-expanded="false" aria-controls="site-menu">
+            <span class="burger"><i></i><i></i><i></i></span>
+            <span class="menu-label">menu</span>
+          </button>
+          <nav class="menu-panel" id="site-menu">
+            <div class="code-bar">
+              <span></span><span></span><span></span>
+              <em>~/menu</em>
+            </div>
+            <a href="index.html#home">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="portfolio.html" class="active">Portfolio</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-in">
+    <div class="hero page-hero">
+      <div class="container">
+        <p class="code-tag anim" style="--i:0">&lt;portfolio /&gt;</p>
+        <h1 class="anim" style="--i:1">
+          Selected <span class="typed">work</span><span
+            class="cursor">_</span>
+        </h1>
+        <p class="anim" style="--i:2">
+          A selection of our work. Click any item to view it.
+        </p>
+
+        <!-- Szűrők parancssori kapcsolók formájában -->
+        <div class="filters anim" style="--i:3">
+          <span class="term-prompt">$ ls</span>
+          <button class="filter active" data-filter="all">--all</button>
+          <button class="filter" data-filter="video">--videos</button>
+          <button class="filter" data-filter="image">--photos</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="portfolio-section">
+      <div class="container">
+        <div class="portfolio-grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Nagyított nézet (lightbox) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> B&amp;M Digital Work. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="menu.js"></script>
+  <script>
+    /* =====================================================================
+       YOUR WORK GOES HERE
+       1. Put your files in the "media" folder (next to this file).
+       2. Add one line per item below:
+          type:  "video" or "image"
+          file:  the file name inside the media folder
+          title: what the audience sees under it
+          desc:  a short description (optional)
+       Items appear on the page in this order.
+       ===================================================================== */
+    const works = [
+      { type: "video", file: "video1.mp4", title: "Project One",   desc: "Short description of this video." },
+      { type: "video", file: "video2.mp4", title: "Project Two",   desc: "Short description of this video." },
+      { type: "image", file: "photo1.jpg", title: "Project Three", desc: "Short description of this photo." },
+      { type: "image", file: "photo2.jpg", title: "Project Four",  desc: "Short description of this photo." },
+    ];
+    /* ===================================================================== */
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const grid = document.getElementById('grid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightbox-content');
+
+    // Kártyák felépítése a lista alapján
+    works.forEach(function (work, index) {
+      const card = document.createElement('div');
+      card.className = 'work-card anim';
+      card.style.setProperty('--i', index + 4);
+      card.dataset.type = work.type;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'work-thumb';
+
+      const src = 'media/' + work.file;
+      let media;
+      if (work.type === 'video') {
+        media = document.createElement('video');
+        media.src = src + '#t=0.5';   // a videó fél másodperces képkockája lesz az előnézet
+        media.muted = true;
+        media.preload = 'metadata';
+        thumb.classList.add('is-video');
+      } else {
+        media = document.createElement('img');
+        media.src = src;
+        media.alt = work.title;
+        media.loading = 'lazy';
+      }
+      // Ha még nincs feltöltve a fájl, egy helykitöltő jelenik meg
+      media.addEventListener('error', function () {
+        thumb.classList.add('missing');
+        thumb.innerHTML = '<span>Add <b>' + work.file + '</b><br>to the media folder</span>';
+      });
+      thumb.appendChild(media);
+
+      const info = document.createElement('div');
+      info.className = 'work-info';
+      info.innerHTML = '<span class="work-file"></span><h3></h3><p></p>';
+      info.querySelector('.work-file').textContent = work.file;
+      info.querySelector('h3').textContent = work.title;
+      info.querySelector('p').textContent = work.desc || '';
+
+      card.appendChild(thumb);
+      card.appendChild(info);
+      card.addEventListener('click', function () {
+        if (!thumb.classList.contains('missing')) openLightbox(work);
+      });
+      grid.appendChild(card);
+    });
+
+    // Szűrő gombok (All / Videos / Photos)
+    document.querySelectorAll('.filter').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        grid.querySelectorAll('.work-card').forEach(function (card) {
+          card.hidden = !(f === 'all' || card.dataset.type === f);
+        });
+      });
+    });
+
+    // Lightbox megnyitás / bezárás
+    function openLightbox(work) {
+      const src = 'media/' + work.file;
+      let el;
+      if (work.type === 'video') {
+        el = document.createElement('video');
+        el.src = src;
+        el.controls = true;
+        el.autoplay = true;
+      } else {
+        el = document.createElement('img');
+        el.src = src;
+        el.alt = work.title;
+      }
+      lightboxContent.innerHTML = '';
+      lightboxContent.appendChild(el);
+      const cap = document.createElement('p');
+      cap.className = 'lightbox-caption';
+      cap.textContent = work.title;
+      lightboxContent.appendChild(cap);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxContent.innerHTML = '';   // a videó is leáll
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
+  </script>
+</body>
+</html>

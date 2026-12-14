@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – B&amp;M Digital Work</title>
+  <link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">B&amp;M Digital Work</a>
+      <!-- Középső logó: media/logo.svg -->
+      <a href="index.html" class="header-logo">
+        <img src="media/logo.svg" alt="B&amp;M Digital Work logo"
+          onerror="this.hidden = true">
+      </a>
+      <div class="header-right">
+        <!-- Legördülő menü (nyitás/zárás: menu.js) -->
+        <div class="menu">
+          <button class="menu-btn" type="button"
+            aria-expanded="false" aria-controls="site-menu">
+            <span class="burger"><i></i><i></i><i></i></span>
+            <span class="menu-label">menu</span>
+          </button>
+          <nav class="menu-panel" id="site-menu">
+            <div class="code-bar">
+              <span></span><span></span><span></span>
+              <em>~/menu</em>
+            </div>
+            <a href="index.html#home">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="portfolio.html">Portfolio</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-in">
+
+    <!-- Nyitó sáv: sötét, kódos hangulat -->
+    <div class="hero page-hero">
+      <div class="container">
+        <p class="code-tag anim" style="--i:0">&lt;about-us /&gt;</p>
+        <h1 class="anim" style="--i:1">
+          We turn ideas into <span class="typed">pixels</span><span
+            class="cursor">_</span>
+        </h1>
+        <p class="anim" style="--i:2">
+          One sentence about who you are and what drives you.
+        </p>
+
+        <!-- Számok: görgetéskor felszámolnak -->
+        <div class="stats anim" style="--i:3">
+          <div class="stat">
+            <b class="count" data-to="3">0</b><span>+</span>
+            <p>years of experience</p>
+          </div>
+          <div class="stat">
+            <b class="count" data-to="20">0</b><span>+</span>
+            <p>projects done</p>
+          </div>
+          <div class="stat">
+            <b class="count" data-to="100">0</b><span>%</span>
+            <p>passion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Történet: bal oldalt szöveg, jobb oldalt kódablak -->
+    <section>
+      <div class="container about-story">
+        <div>
+          <p class="section-label left">// our story</p>
+          <h2>Who we are</h2>
+          <p>
+            We are two young boy from Hungary, and we want to help for small businesses for become even more known
+          </p>
+          <p>
+            We strive to realize our clients' visions as effectively as possible.
+          </p>
+        </div>
+
+        <div class="code-window" aria-hidden="true">
+          <div class="code-bar">
+            <span></span><span></span><span></span>
+            <em>team.json</em>
+          </div>
+<pre><code>{
+  <b class="p">"team"</b>: <s>"B&amp;M Digital Work"</s>,
+  <b class="p">"based_in"</b>: <s>"your city"</s>,
+  <b class="p">"skills"</b>: [
+    <s>"web design"</s>,
+    <s>"video editing"</s>
+  ],
+  <b class="p">"coffee_per_day"</b>: <b class="k">3</b>
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Értékek: rámutatva sötét lesz, megdől, és kinyílik a szöveg
+         (ugyanaz az effekt, mint a szolgáltatás kártyákon) -->
+    <section class="about-values">
+      <div class="container">
+        <p class="section-label">// what we believe</p>
+        <h2>Our values</h2>
+        <div class="cards service-cards">
+          <div class="card service-card value-card" tabindex="0">
+            <span class="value-num">01</span>
+            <h3>Quality first</h3>
+            <div class="card-more">
+              <div><p>Write a sentence about this value.</p></div>
+            </div>
+            <span class="card-hint">Hover to read more →</span>
+          </div>
+          <div class="card service-card value-card" tabindex="0">
+            <span class="value-num">02</span>
+            <h3>Clear communication</h3>
+            <div class="card-more">
+              <div><p>Write a sentence about this value.</p></div>
+            </div>
+            <span class="card-hint">Hover to read more →</span>
+          </div>
+          <div class="card service-card value-card" tabindex="0">
+            <span class="value-num">03</span>
+            <h3>On time, every time</h3>
+            <div class="card-more">
+              <div><p>Write a sentence about this value.</p></div>
+            </div>
+            <span class="card-hint">Hover to read more →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Idővonal "git log" stílusban -->
+    <section>
+      <div class="container">
+        <p class="section-label">// our journey</p>
+        <h2>How we got here</h2>
+        <div class="git-log">
+          <p class="term-line">
+            <span class="term-prompt">$</span> git log --journey
+          </p>
+          <div class="commit">
+            <span class="hash">a1f3c9e</span>
+            <span class="year">2026</span>
+            <p>Launched this website. Write what happened.</p>
+          </div>
+          <div class="commit">
+            <span class="hash">7be21d4</span>
+            <span class="year">2025</span>
+            <p>First big client project. Write what happened.</p>
+          </div>
+          <div class="commit">
+            <span class="hash">03c8f10</span>
+            <span class="year">2024</span>
+            <p>Where it all started. Write what happened.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kapcsolat kártya terminál stílusban -->
+    <section>
+      <div class="container">
+        <div class="contact-terminal">
+          <p class="term-line">
+            <span class="term-prompt">$</span> ./work-together --now
+          </p>
+          <h2>Like what you see?</h2>
+          <p>Let's build something together.</p>
+          <a href="contact.html" class="btn btn-accent">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> B&amp;M Digital Work. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="menu.js"></script>
+  <script src="cards.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Számok felszámolása, amikor láthatóvá válnak
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const to = Number(el.dataset.to);
+        watcher.unobserve(el);
+        if (still) { el.textContent = to; return; }
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min((now - start) / 1500, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(to * eased);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    });
+    document.querySelectorAll('.count').forEach(function (el) {
+      watcher.observe(el);
+    });
+  </script>
+</body>
+</html>

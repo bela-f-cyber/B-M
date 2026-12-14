@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Making – B&amp;M Digital Work</title>
+  <link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">B&amp;M Digital Work</a>
+      <!-- Középső logó: media/logo.svg -->
+      <a href="index.html" class="header-logo">
+        <img src="media/logo.svg" alt="B&amp;M Digital Work logo"
+          onerror="this.hidden = true">
+      </a>
+      <div class="header-right">
+        <!-- Legördülő menü (nyitás/zárás: menu.js) -->
+        <div class="menu">
+          <button class="menu-btn" type="button"
+            aria-expanded="false" aria-controls="site-menu">
+            <span class="burger"><i></i><i></i><i></i></span>
+            <span class="menu-label">menu</span>
+          </button>
+          <nav class="menu-panel" id="site-menu">
+            <div class="code-bar">
+              <span></span><span></span><span></span>
+              <em>~/menu</em>
+            </div>
+            <a href="index.html#home">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="portfolio.html">Portfolio</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-in">
+    <div class="container service-layout">
+
+      <!-- Bal oldal: leírás + munkák -->
+      <div class="service-main">
+        <a href="services.html" class="back-link anim" style="--i:0">← All services</a>
+        <h1 class="anim" style="--i:1">Website Making</h1>
+        <p class="service-lead anim" style="--i:2">
+          Modern, fast websites that look good on every device.
+          Write a few sentences here about how you work.
+        </p>
+
+        <h2 class="anim" style="--i:3">What we do</h2>
+        <ul class="feature-list anim" style="--i:4">
+          <li>Custom design made for you</li>
+          <li>Works on phone, tablet and desktop</li>
+          <li>Contact form, gallery, video</li>
+          <li>Fast loading, easy to update</li>
+        </ul>
+
+        <h2 class="anim" style="--i:5">Sites we made</h2>
+        <div class="showcase" id="showcase"></div>
+      </div>
+
+      <!-- Jobb oldal: üzenet közvetlenül e-mailbe -->
+      <aside class="service-form form-box anim" style="--i:3">
+        <h2>Need a website?</h2>
+        <p class="hide-on-sent">Tell us about your project.</p>
+        <form class="mail-form" data-topic="Website Making">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <textarea rows="5" name="message" required
+            placeholder="What kind of site do you need?"></textarea>
+          <button class="btn" type="submit">Send</button>
+          <p class="form-error" hidden>
+            Sorry, the message could not be sent. Please try again.
+          </p>
+        </form>
+        <div class="thanks" hidden>
+          <svg class="check" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="none"/>
+            <path fill="none" d="M15 27 l7 7 l15 -15"/>
+          </svg>
+          <h2>Thank you!</h2>
+          <p>Your message has been sent. We'll get back to you soon.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> B&amp;M Digital Work. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="menu.js"></script>
+  <script src="form.js"></script>
+  <script>
+    /* =====================================================================
+       YOUR SITES GO HERE – one line per site:
+         title: name of the site
+         url:   link to the site (opens in a new tab when clicked)
+         image: screenshot in the media folder (optional)
+                without it, a live preview of the url is shown
+         desc:  short description (optional)
+       ===================================================================== */
+    const sites = [
+      { title: "B&M Digital Work", url: "index.html", desc: "This website." },
+      { title: "Client site", url: "https://example.com",
+        image: "site1.jpg", desc: "Short description of this site." },
+    ];
+    /* ===================================================================== */
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Kártyák felépítése: képernyőkép, vagy élő előnézet (iframe)
+    const showcase = document.getElementById('showcase');
+    sites.forEach(function (site, index) {
+      const card = document.createElement('a');
+      card.className = 'work-card anim';
+      card.style.setProperty('--i', index + 6);
+      card.href = site.url;
+      card.target = '_blank';
+      card.rel = 'noopener';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'work-thumb';
+      if (site.image) {
+        const img = document.createElement('img');
+        img.src = 'media/' + site.image;
+        img.alt = site.title;
+        img.loading = 'lazy';
+        img.addEventListener('error', function () {
+          thumb.classList.add('missing');
+          thumb.innerHTML = '<span>Add <b>' + site.image +
+            '</b><br>to the media folder</span>';
+        });
+        thumb.appendChild(img);
+      } else {
+        const frame = document.createElement('iframe');
+        frame.src = site.url;
+        frame.className = 'site-preview';
+        frame.loading = 'lazy';
+        frame.tabIndex = -1;
+        frame.title = site.title;
+        thumb.appendChild(frame);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'work-info';
+      info.innerHTML = '<h3></h3><p></p>';
+      info.querySelector('h3').textContent = site.title + ' ↗';
+      info.querySelector('p').textContent = site.desc || '';
+
+      card.appendChild(thumb);
+      card.appendChild(info);
+      showcase.appendChild(card);
+    });
+  </script>
+</body>
+</html>
