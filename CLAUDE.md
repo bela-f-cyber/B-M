@@ -37,7 +37,7 @@ Open `index.html` in a browser.
 - `.anim` = fade-up, delayed by `--i`
 - `.page-in` = page fade-in on load
 - Header is copied in each page; update all 7
-- Header = grid: name | logo (`media/logo.svg`) |
+- Header = grid: name | logo (`media/logo.png`) |
   `.header-right` (flags from lang.js + `.menu` dropdown)
 - `menu.js` – opens/closes the dropdown (every page)
 - Active page link gets `class="active"`

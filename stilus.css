@@ -49,6 +49,7 @@ header .container {
   width: auto;
   max-width: 160px;
   object-fit: contain;
+  border-radius: 8px; /* sötét logó-kép, lekerekítve */
   /* neon zöld ragyogás, mint a logó tervén */
   filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.55));
   transition: transform 0.3s, filter 0.3s;
