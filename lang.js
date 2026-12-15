@@ -26,6 +26,8 @@ const HU = {
   'make ideas real': 'valóra váltjuk az ötleteket',
   'A short sentence describing what this site is about.':
     'Egy rövid mondat arról, miről szól ez az oldal.',
+  'We bring your thoughts to life':
+    'Életre keltjük az elképzeléseidet',
   'Get in touch': 'Írj nekünk',
   'See services': 'Szolgáltatásaink',
   '// services': '// szolgáltatások',
